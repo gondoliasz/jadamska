@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LAB D — Pogoda</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 800px; margin: auto; }
+        .search { display:flex; gap:8px; margin-bottom:12px; }
+        input[type="text"] { flex:1; padding:8px; font-size:16px; }
+        button { padding:8px 12px; font-size:16px; cursor:pointer; }
+        .results { margin-top:16px; }
+        .current, .forecast { background:#f7f7f7; padding:12px; border-radius:8px; margin-bottom:12px; }
+        .forecast-grid { display:flex; gap:8px; overflow-x:auto; padding-bottom:8px; }
+        .forecast-item { min-width:140px; background:white; padding:8px; border-radius:6px; box-shadow:0 1px 3px rgba(0,0,0,0.08); text-align:center; }
+        img.icon { width:60px; height:60px; }
+        .meta { font-size:13px; color:#555; }
+    </style>
+</head>
+<body>
+<h1>LAB D — Pogoda</h1>
+<p>Wpisz miasto i kliknij <strong>Pogoda</strong>.</p>
+
+<div class="search">
+    <input id="cityInput" type="text" placeholder="np. Warsaw, Krakow, Gdańsk" value="Warsaw" />
+    <button id="searchBtn">Pogoda</button>
+</div>
+
+<div id="results" class="results">
+    <div id="current" class="current" style="display:none;"></div>
+    <div id="forecast" class="forecast" style="display:none;"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
