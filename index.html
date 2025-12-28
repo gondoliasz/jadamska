@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab C - Mapa Puzzle</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        #map { height: 400px; width: 400px; margin-bottom: 20px; }
+        #puzzle-board {
+            display: grid;
+            grid-template-columns: repeat(4, 100px);
+            grid-template-rows: repeat(4, 100px);
+            gap: 2px;
+            width: 404px;
+            height: 404px;
+            background: #ccc;
+            margin: 30px auto;
+        }
+        .slot {
+            border: 2px dotted #aaa;
+            background: #f0f0f0;
+        }
+        .puzzle-piece {
+            width: 100px;
+            height: 100px;
+            background-size: 400px 400px;
+            cursor: move;
+            position: absolute;
+            border: 2px solid #333;
+            box-shadow: 3px 3px 8px rgba(0,0,0,0.4);
+        }
+        #table-area {
+            position: relative;
+            width: 1000px;
+            height: 600px;
+            border: 3px dashed #0066ff;
+            margin: 30px auto;
+            background: #e8f4ff;
+        }
+        button { padding: 10px 20px; font-size: 16px; margin: 10px; }
+        #coords { margin: 10px 0; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Lab C - Puzzle z mapy</h1>
+    <div id="map"></div>
+    <button id="locationBtn">Moja lokalizacja</button>
+    <button id="downloadBtn">Pobierz mapę i utwórz puzzle</button>
+    <div id="coords"></div>
+
+    <div id="puzzle-board"></div>
+    <div id="table-area"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-image@0.4.0/leaflet-image.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
